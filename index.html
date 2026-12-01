@@ -1,0 +1,2647 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Praveen | SEO Portfolio</title>
+<meta name="description" content="Praveen's SEO portfolio. Explore SEO projects, organic growth strategies, technical SEO, link building, content optimization and digital marketing.">
+<meta name="author" content="Praveen">
+<meta name="theme-color" content="#0b0815">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =====================================================
+   1. GLOBAL SETTINGS
+===================================================== */
+
+:root {
+  --bg: #0b0815;
+  --bg-dark: #07050d;
+  --surface: #120d1d;
+  --surface-2: #191126;
+  --surface-3: #211532;
+
+  --text: #f5f0fc;
+  --muted: #aaa0b9;
+  --muted-2: #786b8c;
+
+  --purple: #8d24c8;
+  --violet: #a855f7;
+  --magenta: #c02cbf;
+  --light-purple: #c99aff;
+  --soft-purple: #e3c8ff;
+
+  --border: rgba(172, 113, 255, 0.16);
+  --glow: rgba(143, 45, 220, 0.22);
+
+  --serif: "Cormorant Garamond", serif;
+  --sans: "DM Sans", sans-serif;
+
+  --container: 1160px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+  background:
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(104, 37, 158, 0.10),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 15% 75%,
+      rgba(120, 35, 180, 0.06),
+      transparent 35%
+    );
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+.container {
+  width: min(var(--container), 90%);
+  margin-inline: auto;
+}
+
+::selection {
+  background: var(--purple);
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090610;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4c276c;
+  border-radius: 20px;
+}
+
+/* =====================================================
+   2. BACKGROUND PARTICLE NETWORK
+===================================================== */
+
+#networkCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.65;
+}
+
+/* =====================================================
+   3. CUSTOM SPIDER CURSOR
+===================================================== */
+
+@media (pointer: fine) {
+  body.custom-cursor,
+  body.custom-cursor a,
+  body.custom-cursor button {
+    cursor: none;
+  }
+}
+
+.spider-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  z-index: 99999;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+  filter: drop-shadow(0 0 7px rgba(174, 93, 255, 0.55));
+  transition: filter 0.25s, opacity 0.2s;
+}
+
+.spider-cursor.visible {
+  opacity: 1;
+}
+
+.spider-cursor.hovering {
+  filter: drop-shadow(0 0 12px rgba(206, 123, 255, 0.9));
+  transform: scale(1.15);
+}
+
+.spider-cursor svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.spider-web-trail {
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.trail-line {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(183, 105, 255, 0.55),
+    rgba(183, 105, 255, 0)
+  );
+  transform-origin: left;
+  animation: trailFade 0.5s forwards;
+}
+
+@keyframes trailFade {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (pointer: coarse) {
+  .spider-cursor,
+  .spider-web-trail {
+    display: none;
+  }
+}
+
+/* =====================================================
+   4. NAVIGATION
+===================================================== */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: background 0.3s, border 0.3s;
+}
+
+.navbar.scrolled {
+  background: rgba(10, 7, 17, 0.88);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  font-family: var(--serif);
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.brand span {
+  color: var(--violet);
+}
+
+.brand-sub {
+  font-family: var(--sans);
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  display: block;
+  margin-top: -8px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 29px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: #c0b5d0;
+  font-size: 12px;
+  transition: color 0.25s;
+}
+
+.nav-links a:hover {
+  color: var(--light-purple);
+}
+
+.nav-cta {
+  border: 1px solid rgba(181, 111, 255, 0.4);
+  padding: 10px 17px;
+  border-radius: 5px;
+  color: white !important;
+  transition: 0.3s;
+}
+
+.nav-cta:hover {
+  background: var(--purple);
+  box-shadow: 0 0 20px rgba(141, 36, 200, 0.25);
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: 0;
+  color: white;
+  font-size: 25px;
+}
+
+/* =====================================================
+   5. HERO SECTION
+===================================================== */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 130px 0 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--light-purple);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 24px;
+}
+
+.eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--violet);
+  box-shadow: 0 0 12px var(--violet);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+    transform: scale(0.75);
+  }
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(58px, 7.2vw, 96px);
+  line-height: 0.97;
+  letter-spacing: -2px;
+  margin-bottom: 28px;
+}
+
+.hero h1 .highlight {
+  background: linear-gradient(
+    100deg,
+    #bd8aff,
+    #8f39d8,
+    #d77bff
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-description {
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 490px;
+  margin-bottom: 30px;
+}
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 13px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 21px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+.btn-primary {
+  background: linear-gradient(110deg, #7721bb, #9a35d8);
+  color: white;
+  border: 1px solid transparent;
+  box-shadow: 0 0 25px rgba(135, 40, 204, 0.16);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 30px rgba(155, 50, 230, 0.35);
+}
+
+.btn-secondary {
+  border: 1px solid rgba(180, 125, 240, 0.3);
+  color: #e9dcf9;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.btn-secondary:hover {
+  border-color: var(--violet);
+  background: rgba(143, 45, 220, 0.08);
+}
+
+.hero-meta {
+  display: flex;
+  gap: 25px;
+  margin-top: 45px;
+}
+
+.hero-meta-item {
+  border-left: 1px solid rgba(175, 113, 240, 0.35);
+  padding-left: 13px;
+}
+
+.hero-meta-item strong {
+  display: block;
+  color: #e8d8ff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hero-meta-item span {
+  color: var(--muted-2);
+  font-size: 10px;
+}
+
+/* HERO VISUAL */
+
+.hero-visual {
+  height: 510px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.visual-glow {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(129, 38, 194, 0.2),
+    rgba(81, 20, 130, 0.05) 45%,
+    transparent 70%
+  );
+  filter: blur(15px);
+}
+
+.orbit {
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border: 1px solid rgba(164, 94, 232, 0.13);
+  border-radius: 50%;
+  animation: orbitRotate 35s linear infinite;
+}
+
+.orbit::before,
+.orbit::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(170, 110, 240, 0.1);
+}
+
+.orbit::before {
+  inset: 35px;
+}
+
+.orbit::after {
+  inset: 75px;
+}
+
+.orbit-2 {
+  width: 290px;
+  height: 290px;
+  border-style: dashed;
+  animation-direction: reverse;
+  animation-duration: 45s;
+}
+
+@keyframes orbitRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.search-core {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 1px solid rgba(181, 112, 255, 0.4);
+  background: radial-gradient(
+    circle at 35% 30%,
+    rgba(161, 71, 230, 0.24),
+    rgba(27, 12, 46, 0.9) 65%
+  );
+  box-shadow:
+    0 0 35px rgba(136, 43, 200, 0.12),
+    inset 0 0 35px rgba(145, 49, 205, 0.13);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  animation: coreFloat 5s ease-in-out infinite;
+}
+
+.search-core svg {
+  width: 70px;
+  height: 70px;
+  stroke: #d4aaff;
+  filter: drop-shadow(0 0 12px rgba(185, 105, 255, 0.7));
+}
+
+@keyframes coreFloat {
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.core-ring {
+  position: absolute;
+  inset: -15px;
+  border: 1px solid rgba(189, 119, 255, 0.18);
+  border-radius: 50%;
+  animation: ringPulse 4s ease-in-out infinite;
+}
+
+@keyframes ringPulse {
+  50% {
+    inset: -24px;
+    opacity: 0.35;
+  }
+}
+
+/* FLOATING VISUAL CARDS */
+
+.visual-card {
+  position: absolute;
+  z-index: 3;
+  background: rgba(16, 10, 27, 0.83);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(170, 102, 230, 0.2);
+  border-radius: 9px;
+  padding: 15px;
+  box-shadow: 0 12px 45px rgba(0, 0, 0, 0.3);
+  animation: cardFloat 6s ease-in-out infinite;
+}
+
+.visual-card-1 {
+  top: 55px;
+  right: 0;
+  width: 190px;
+}
+
+.visual-card-2 {
+  bottom: 65px;
+  left: 0;
+  width: 205px;
+  animation-delay: -2s;
+}
+
+.visual-card-3 {
+  bottom: 15px;
+  right: 25px;
+  width: 160px;
+  animation-delay: -4s;
+}
+
+@keyframes cardFloat {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.card-label {
+  color: #a98bc7;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.card-heading {
+  font-size: 12px;
+  font-weight: 600;
+  margin: 6px 0;
+  color: #f1e8ff;
+}
+
+.card-muted {
+  color: #8f829e;
+  font-size: 9px;
+}
+
+.fake-chart {
+  display: flex;
+  align-items: end;
+  height: 45px;
+  gap: 5px;
+  margin-top: 12px;
+}
+
+.fake-chart span {
+  flex: 1;
+  background: linear-gradient(
+    to top,
+    #7426bd,
+    #bd83ff
+  );
+  border-radius: 3px 3px 0 0;
+  opacity: 0.8;
+  animation: chartGrow 2s ease-in-out infinite alternate;
+}
+
+.fake-chart span:nth-child(1) { height: 25%; }
+.fake-chart span:nth-child(2) { height: 40%; }
+.fake-chart span:nth-child(3) { height: 35%; }
+.fake-chart span:nth-child(4) { height: 58%; }
+.fake-chart span:nth-child(5) { height: 48%; }
+.fake-chart span:nth-child(6) { height: 75%; }
+.fake-chart span:nth-child(7) { height: 90%; }
+
+@keyframes chartGrow {
+  to { opacity: 0.45; }
+}
+
+.keyword-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 9px;
+  font-size: 10px;
+  color: #c8b8db;
+}
+
+.keyword-row span:last-child {
+  color: var(--light-purple);
+}
+
+.mini-line {
+  height: 2px;
+  margin-top: 12px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #9d53e6,
+    #c37bff,
+    transparent
+  );
+}
+
+.visual-caption {
+  position: absolute;
+  bottom: -8px;
+  font-size: 9px;
+  color: #756483;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* =====================================================
+   6. SOCIAL RAIL
+===================================================== */
+
+.social-rail {
+  position: fixed;
+  left: 28px;
+  bottom: 35px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.social-rail a {
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(170, 110, 230, 0.18);
+  display: grid;
+  place-items: center;
+  color: #9e8bb8;
+  border-radius: 50%;
+  font-size: 11px;
+  transition: 0.3s;
+}
+
+.social-rail a:hover {
+  color: white;
+  border-color: var(--violet);
+  background: rgba(142, 42, 210, 0.15);
+  transform: translateY(-3px);
+}
+
+.social-line {
+  width: 1px;
+  height: 45px;
+  background: linear-gradient(
+    var(--violet),
+    transparent
+  );
+  margin: 5px auto;
+}
+
+/* =====================================================
+   7. SECTION STYLING
+===================================================== */
+
+section {
+  padding: 110px 0;
+  position: relative;
+}
+
+.section-heading {
+  margin-bottom: 45px;
+}
+
+.section-label {
+  color: #bd8aff;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(40px, 5vw, 65px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -1px;
+}
+
+.section-title .accent {
+  color: #bd8aff;
+}
+
+.section-description {
+  color: var(--muted);
+  max-width: 620px;
+  font-size: 14px;
+  margin-top: 18px;
+}
+
+.section-divider {
+  width: 55px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--purple),
+    var(--magenta)
+  );
+  margin-top: 22px;
+}
+
+/* =====================================================
+   8. ABOUT
+===================================================== */
+
+.about-section {
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(24, 12, 38, 0.35),
+    transparent
+  );
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.about-card {
+  padding: 32px;
+  border: 1px solid var(--border);
+  background: rgba(19, 12, 30, 0.7);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.about-card::before {
+  content: "";
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  background: rgba(133, 43, 202, 0.08);
+  filter: blur(60px);
+  top: -80px;
+  right: -60px;
+}
+
+.about-card h3 {
+  font-family: var(--serif);
+  font-size: 29px;
+  font-weight: 500;
+  margin-bottom: 17px;
+}
+
+.about-card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 13px;
+}
+
+.about-note {
+  margin-top: 25px;
+  padding: 14px 17px;
+  border-left: 2px solid var(--purple);
+  background: rgba(129, 35, 190, 0.06);
+  color: #c5b1dd;
+  font-size: 12px;
+}
+
+/* =====================================================
+   9. SKILLS
+===================================================== */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.skill-card {
+  padding: 27px;
+  background: rgba(17, 11, 27, 0.78);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: 0.35s;
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(180, 105, 255, 0.4);
+  box-shadow: 0 15px 40px rgba(94, 30, 140, 0.08);
+}
+
+.skill-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: rgba(130, 39, 190, 0.12);
+  border: 1px solid rgba(175, 105, 240, 0.2);
+  margin-bottom: 18px;
+  color: #c68cff;
+  font-size: 17px;
+}
+
+.skill-card h3 {
+  font-size: 15px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.skill-card p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 17px;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.skill-tags span {
+  font-size: 9px;
+  color: #c0a8d8;
+  border: 1px solid rgba(166, 104, 220, 0.15);
+  background: rgba(128, 41, 188, 0.05);
+  padding: 5px 9px;
+  border-radius: 4px;
+}
+
+/* =====================================================
+   10. EXPERIENCE
+===================================================== */
+
+.experience-wrap {
+  max-width: 850px;
+}
+
+.timeline {
+  border-left: 1px solid rgba(162, 93, 225, 0.3);
+  padding-left: 28px;
+  margin-left: 9px;
+}
+
+.timeline-item {
+  position: relative;
+  padding: 28px;
+  border: 1px solid var(--border);
+  background: rgba(18, 11, 29, 0.78);
+  border-radius: 10px;
+  margin-bottom: 22px;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -35px;
+  top: 32px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #9b42df;
+  box-shadow: 0 0 15px rgba(163, 70, 230, 0.5);
+}
+
+.timeline-date {
+  color: #bd8aff;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.timeline-item h3 {
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.timeline-item h4 {
+  color: #b3a0c8;
+  font-size: 12px;
+  margin-bottom: 17px;
+}
+
+.timeline-item ul {
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.timeline-item li {
+  margin-bottom: 8px;
+}
+
+/* =====================================================
+   11. PROJECTS
+===================================================== */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.project-card {
+  border: 1px solid var(--border);
+  background: rgba(17, 10, 28, 0.85);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: 0.35s;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(178, 108, 246, 0.4);
+  box-shadow: 0 20px 45px rgba(97, 24, 145, 0.08);
+}
+
+.project-visual {
+  height: 190px;
+  position: relative;
+  padding: 24px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background:
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(150, 56, 230, 0.2),
+      transparent 40%
+    ),
+    linear-gradient(135deg, #1a1028, #0c0914);
+}
+
+.project-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(
+      rgba(160, 100, 220, 0.04) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(160, 100, 220, 0.04) 1px,
+      transparent 1px
+    );
+  background-size: 28px 28px;
+}
+
+.project-number {
+  position: relative;
+  z-index: 2;
+  color: #bd8aff;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.project-visual h3 {
+  position: absolute;
+  left: 24px;
+  bottom: 23px;
+  z-index: 2;
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.1;
+  max-width: 80%;
+}
+
+.project-symbol {
+  position: absolute;
+  right: 25px;
+  top: 40px;
+  font-size: 50px;
+  color: rgba(185, 112, 255, 0.5);
+  z-index: 1;
+}
+
+.project-content {
+  padding: 24px;
+}
+
+.project-content p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.project-tags span {
+  border: 1px solid rgba(171, 104, 227, 0.16);
+  background: rgba(125, 38, 185, 0.05);
+  color: #c4a6e0;
+  padding: 5px 9px;
+  border-radius: 4px;
+  font-size: 9px;
+}
+
+.project-link {
+  display: inline-flex;
+  margin-top: 17px;
+  font-size: 11px;
+  color: #c68cff;
+  transition: 0.2s;
+}
+
+.project-link:hover {
+  color: white;
+}
+
+/* =====================================================
+   12. CASE STUDY / WORK APPROACH
+===================================================== */
+
+.case-study {
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(
+      circle at 90% 0%,
+      rgba(121, 37, 181, 0.12),
+      transparent 35%
+    ),
+    rgba(18, 11, 29, 0.85);
+  border-radius: 13px;
+  padding: 36px;
+}
+
+.case-study-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.case-step {
+  padding: 22px;
+  background: rgba(8, 5, 14, 0.45);
+  border: 1px solid rgba(169, 102, 226, 0.12);
+  border-radius: 8px;
+}
+
+.case-step .step-number {
+  color: #b67bff;
+  font-family: var(--serif);
+  font-size: 27px;
+}
+
+.case-step h3 {
+  font-size: 13px;
+  margin: 7px 0 10px;
+}
+
+.case-step p {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* =====================================================
+   13. LEARNING
+===================================================== */
+
+.learning-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.learning-card {
+  border: 1px solid var(--border);
+  background: rgba(17, 10, 27, 0.8);
+  padding: 28px;
+  border-radius: 10px;
+}
+
+.learning-card h3 {
+  font-family: var(--serif);
+  font-size: 26px;
+  margin-bottom: 15px;
+}
+
+.learning-list {
+  display: grid;
+  gap: 10px;
+}
+
+.learning-list div {
+  color: #b8a8ca;
+  font-size: 12px;
+  padding: 11px 13px;
+  background: rgba(129, 44, 189, 0.05);
+  border: 1px solid rgba(168, 99, 230, 0.1);
+  border-radius: 5px;
+}
+
+.learning-list div span {
+  color: #b77aff;
+  margin-right: 8px;
+}
+
+/* =====================================================
+   14. CONTACT
+===================================================== */
+
+.contact-section {
+  padding-bottom: 100px;
+}
+
+.contact-box {
+  text-align: center;
+  border: 1px solid rgba(174, 101, 239, 0.2);
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(129, 42, 193, 0.14),
+      transparent 55%
+    ),
+    #100a1b;
+  border-radius: 15px;
+  padding: 70px 30px;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-box .section-title {
+  margin-bottom: 20px;
+}
+
+.contact-description {
+  max-width: 570px;
+  margin: 0 auto 30px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.contact-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.contact-email {
+  margin-top: 24px;
+  font-size: 12px;
+  color: #bda4d7;
+}
+
+/* =====================================================
+   15. FOOTER
+===================================================== */
+
+.footer {
+  border-top: 1px solid rgba(166, 104, 222, 0.12);
+  padding: 25px 0;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.footer p {
+  color: #766887;
+  font-size: 10px;
+}
+
+.footer a {
+  color: #a98ac8;
+  font-size: 10px;
+}
+
+/* =====================================================
+   16. SCROLL REVEAL ANIMATIONS
+===================================================== */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+
+/* =====================================================
+   17. RESPONSIVE
+===================================================== */
+
+@media (max-width: 1000px) {
+  .hero-grid {
+    gap: 25px;
+  }
+
+  .hero-visual {
+    transform: scale(0.9);
+  }
+
+  .nav-links {
+    gap: 17px;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .nav-inner {
+    height: 72px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 72px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    display: none;
+    flex-direction: column;
+    gap: 20px;
+    background: rgba(10, 7, 17, 0.97);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .hero {
+    padding-top: 120px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-visual {
+    height: 440px;
+    transform: scale(0.85);
+    margin: -20px 0;
+  }
+
+  .hero h1 {
+    font-size: clamp(56px, 13vw, 80px);
+  }
+
+  .about-grid,
+  .learning-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .case-study-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .social-rail {
+    display: none;
+  }
+
+  section {
+    padding: 80px 0;
+  }
+}
+
+@media (max-width: 540px) {
+  .container {
+    width: 91%;
+  }
+
+  .hero-meta {
+    gap: 15px;
+  }
+
+  .hero-meta-item {
+    padding-left: 9px;
+  }
+
+  .hero-meta-item strong {
+    font-size: 10px;
+  }
+
+  .hero-meta-item span {
+    font-size: 9px;
+  }
+
+  .hero-visual {
+    height: 370px;
+    transform: scale(0.72);
+    margin: -35px -35px;
+  }
+
+  .visual-card-1 {
+    right: -10px;
+  }
+
+  .visual-card-2 {
+    left: -10px;
+  }
+
+  .visual-card-3 {
+    right: 0;
+  }
+
+  .skills-grid,
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-title {
+    font-size: 43px;
+  }
+
+  .about-card,
+  .skill-card,
+  .project-content {
+    padding: 22px;
+  }
+
+  .timeline {
+    padding-left: 20px;
+  }
+
+  .timeline-item {
+    padding: 22px;
+  }
+
+  .timeline-item::before {
+    left: -27px;
+  }
+
+  .case-study {
+    padding: 22px;
+  }
+
+  .contact-box {
+    padding: 50px 20px;
+  }
+
+  .footer-inner {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* ACCESSIBILITY: REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND CANVAS -->
+<canvas id="networkCanvas"></canvas>
+
+<!-- CUSTOM SPIDER CURSOR -->
+<div class="spider-web-trail" id="webTrail"></div>
+
+<div class="spider-cursor" id="spiderCursor" aria-hidden="true">
+  <svg viewBox="0 0 100 100" fill="none">
+    <g stroke="#C38AFF" stroke-width="4" stroke-linecap="round">
+      <!-- Left legs -->
+      <path d="M39 43 Q25 27 12 18"/>
+      <path d="M36 48 Q19 42 8 43"/>
+      <path d="M36 55 Q18 62 9 72"/>
+      <path d="M40 62 Q26 78 17 88"/>
+
+      <!-- Right legs -->
+      <path d="M61 43 Q75 27 88 18"/>
+      <path d="M64 48 Q81 42 92 43"/>
+      <path d="M64 55 Q82 62 91 72"/>
+      <path d="M60 62 Q74 78 83 88"/>
+    </g>
+
+    <g stroke="#9E4FE6" stroke-width="3" stroke-linecap="round">
+      <path d="M12 18 L7 12"/>
+      <path d="M8 43 L3 39"/>
+      <path d="M9 72 L4 78"/>
+      <path d="M17 88 L12 94"/>
+
+      <path d="M88 18 L93 12"/>
+      <path d="M92 43 L97 39"/>
+      <path d="M91 72 L96 78"/>
+      <path d="M83 88 L88 94"/>
+    </g>
+
+    <!-- Spider body -->
+    <ellipse cx="50" cy="56" rx="18" ry="23" fill="#8E35D5"/>
+    <ellipse cx="50" cy="35" rx="13" ry="13" fill="#C38AFF"/>
+
+    <!-- Eyes -->
+    <circle cx="45" cy="32" r="3" fill="#FFFFFF"/>
+    <circle cx="55" cy="32" r="3" fill="#FFFFFF"/>
+    <circle cx="45" cy="32" r="1.4" fill="#6A249B"/>
+    <circle cx="55" cy="32" r="1.4" fill="#6A249B"/>
+
+    <!-- Body highlight -->
+    <ellipse cx="44" cy="52" rx="5" ry="10" fill="#C78DFF" opacity=".45"/>
+
+    <!-- Glow -->
+    <circle cx="50" cy="49" r="34" stroke="#B66AFF" stroke-width="1" opacity=".12"/>
+  </svg>
+</div>
+
+<!-- NAVIGATION -->
+<header class="navbar" id="navbar">
+  <div class="container nav-inner">
+
+    <a href="#home" class="brand">
+      Praveen<span>.</span>
+      <span class="brand-sub">SEO PORTFOLIO</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+      ☰
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Expertise</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#learning">Growth</a></li>
+      <li><a href="#contact" class="nav-cta">Let's Connect ↗</a></li>
+    </ul>
+
+  </div>
+</header>
+
+<!-- SOCIAL RAIL -->
+<div class="social-rail">
+  <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+  <a href="https://github.com/praveenwebrocz-hub" target="_blank" rel="noopener noreferrer" aria-label="GitHub">gh</a>
+  <div class="social-line"></div>
+</div>
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero" id="home">
+  <div class="container hero-grid">
+
+    <div class="hero-content reveal">
+
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        SEO · ORGANIC GROWTH · DIGITAL STRATEGY
+      </div>
+
+      <h1>
+        Making Brands<br>
+        <span class="highlight">Visible in Search.</span>
+      </h1>
+
+      <p class="hero-description">
+        I'm Praveen, an SEO Executive focused on improving search visibility,
+        building website authority, optimizing content and exploring the
+        evolving world of search.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary">
+          Explore My Work ↗
+        </a>
+
+        <a href="#about" class="btn btn-secondary">
+          Discover My Journey
+        </a>
+      </div>
+
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <strong>SEO</strong>
+          <span>Search Optimization</span>
+        </div>
+
+        <div class="hero-meta-item">
+          <strong>STRATEGY</strong>
+          <span>Research & Planning</span>
+        </div>
+
+        <div class="hero-meta-item">
+          <strong>GROWTH</strong>
+          <span>Continuous Learning</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT-SIDE SEO VISUAL -->
+    <div class="hero-visual reveal delay-2">
+
+      <div class="visual-glow"></div>
+      <div class="orbit"></div>
+      <div class="orbit orbit-2"></div>
+
+      <div class="search-core">
+        <div class="core-ring"></div>
+
+        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5">
+          <circle cx="42" cy="42" r="25"/>
+          <path d="M60 60 L82 82" stroke-linecap="round"/>
+          <circle cx="42" cy="42" r="12" stroke-width="2" opacity=".5"/>
+        </svg>
+      </div>
+
+      <!-- Search Visibility Card -->
+      <div class="visual-card visual-card-1">
+        <div class="card-label">Organic Visibility</div>
+        <div class="card-heading">Search Performance</div>
+        <div class="card-muted">Visual representation</div>
+
+        <div class="fake-chart">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <!-- Keyword Card -->
+      <div class="visual-card visual-card-2">
+        <div class="card-label">Keyword Research</div>
+        <div class="card-heading">Search Intent</div>
+
+        <div class="keyword-row">
+          <span>Informational</span>
+          <span>↗</span>
+        </div>
+
+        <div class="keyword-row">
+          <span>Commercial</span>
+          <span>↗</span>
+        </div>
+
+        <div class="keyword-row">
+          <span>Local Search</span>
+          <span>↗</span>
+        </div>
+
+        <div class="mini-line"></div>
+      </div>
+
+      <!-- Strategy Card -->
+      <div class="visual-card visual-card-3">
+        <div class="card-label">SEO Approach</div>
+        <div class="card-heading">Research → Optimize</div>
+        <div class="card-muted">Analyze · Improve · Monitor</div>
+      </div>
+
+      <div class="visual-caption">
+        SEARCH · CONNECT · DISCOVER
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     ABOUT
+===================================================== -->
+
+<section class="about-section" id="about">
+  <div class="container reveal">
+
+    <div class="section-heading">
+      <div class="section-label">01 / ABOUT ME</div>
+
+      <h2 class="section-title">
+        Beyond Rankings.<br>
+        <span class="accent">Into Growth.</span>
+      </h2>
+
+      <p class="section-description">
+        I'm building my career in SEO through hands-on work, continuous
+        learning and practical website optimization.
+      </p>
+
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="about-grid">
+
+      <div class="about-card">
+        <h3>My Journey</h3>
+
+        <p>
+          My professional journey in digital marketing is focused on understanding
+          how search engines discover, crawl, index and rank websites.
+        </p>
+
+        <p>
+          My day-to-day work includes off-page SEO, backlink building,
+          keyword research, content planning, website audits and tracking
+          search visibility.
+        </p>
+
+        <p>
+          I'm gradually expanding into technical SEO and learning how modern
+          search experiences are changing through AI.
+        </p>
+      </div>
+
+      <div class="about-card">
+        <h3>My Approach</h3>
+
+        <p>
+          I believe SEO is a continuous process of research, implementation,
+          analysis and improvement.
+        </p>
+
+        <p>
+          Rather than focusing only on rankings, I want to understand the
+          complete picture: user intent, content quality, technical health,
+          website authority and the experience visitors receive.
+        </p>
+
+        <div class="about-note">
+          Learn by doing. Analyze carefully. Improve consistently.
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- =====================================================
+     SKILLS
+===================================================== -->
+
+<section id="skills">
+  <div class="container reveal">
+
+    <div class="section-heading">
+      <div class="section-label">02 / EXPERTISE</div>
+
+      <h2 class="section-title">
+        The tools of<br>
+        <span class="accent">organic growth.</span>
+      </h2>
+
+      <p class="section-description">
+        SEO disciplines and tools I work with and continue developing.
+      </p>
+
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <div class="skill-icon">↗</div>
+        <h3>Off-Page SEO</h3>
+
+        <p>
+          Building website authority through backlink research,
+          link acquisition and off-page activities.
+        </p>
+
+        <div class="skill-tags">
+          <span>Link Building</span>
+          <span>Backlink Analysis</span>
+          <span>Outreach</span>
+          <span>Directories</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">⌘</div>
+        <h3>Technical SEO</h3>
+
+        <p>
+          Understanding technical website health, crawling,
+          indexing and optimization opportunities.
+        </p>
+
+        <div class="skill-tags">
+          <span>Site Audits</span>
+          <span>Indexing</span>
+          <span>XML Sitemap</span>
+          <span>Robots.txt</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">✎</div>
+        <h3>On-Page SEO</h3>
+
+        <p>
+          Improving page structure, relevance, metadata
+          and internal linking.
+        </p>
+
+        <div class="skill-tags">
+          <span>Meta Tags</span>
+          <span>Internal Links</span>
+          <span>Headings</span>
+          <span>Content Optimization</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">⌕</div>
+        <h3>Keyword Research</h3>
+
+        <p>
+          Finding relevant search queries and understanding
+          the intent behind searches.
+        </p>
+
+        <div class="skill-tags">
+          <span>Keyword Research</span>
+          <span>Search Intent</span>
+          <span>Competitor Analysis</span>
+          <span>Tracking</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">▥</div>
+        <h3>SEO Analytics</h3>
+
+        <p>
+          Monitoring performance and understanding data
+          to identify optimization opportunities.
+        </p>
+
+        <div class="skill-tags">
+          <span>Search Console</span>
+          <span>GA4</span>
+          <span>PageSpeed</span>
+          <span>Reporting</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">✧</div>
+        <h3>Modern Search</h3>
+
+        <p>
+          Exploring the evolving search landscape and
+          emerging optimization disciplines.
+        </p>
+
+        <div class="skill-tags">
+          <span>AEO</span>
+          <span>GEO</span>
+          <span>AI Search</span>
+          <span>VSO</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- =====================================================
+     EXPERIENCE
+===================================================== -->
+
+<section id="experience">
+  <div class="container reveal">
+
+    <div class="section-heading">
+      <div class="section-label">03 / EXPERIENCE</div>
+
+      <h2 class="section-title">
+        The professional<br>
+        <span class="accent">journey.</span>
+      </h2>
+
+      <p class="section-description">
+        Hands-on experience in digital marketing and search engine optimization.
+      </p>
+
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="experience-wrap">
+      <div class="timeline">
+
+        <div class="timeline-item">
+
+          <div class="timeline-date">CURRENT POSITION</div>
+
+          <h3>SEO Executive</h3>
+
+          <h4>Web Rocz | Digital Marketing Agency</h4>
+
+          <ul>
+            <li>Execute off-page SEO and backlink-building activities.</li>
+            <li>Research keywords and identify content opportunities.</li>
+            <li>Monitor website indexing and search visibility.</li>
+            <li>Assist with website audits and technical SEO checks.</li>
+            <li>Track keyword positions and prepare SEO reports.</li>
+            <li>Support content optimization and internal linking.</li>
+            <li>Explore AEO, GEO and evolving search practices.</li>
+          </ul>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =====================================================
+     PROJECTS
+===================================================== -->
+
+<section id="projects">
+  <div class="container reveal">
+
+    <div class="section-heading">
+      <div class="section-label">04 / SELECTED PROJECTS</div>
+
+      <h2 class="section-title">
+        Work that builds<br>
+        <span class="accent">experience.</span>
+      </h2>
+
+      <p class="section-description">
+        Selected SEO projects covering healthcare, education,
+        local search and website optimization.
+      </p>
+
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- PROJECT 1 -->
+      <article class="project-card">
+
+        <div class="project-visual">
+          <div class="project-number">PROJECT 01 / HEALTHCARE</div>
+          <div class="project-symbol">✚</div>
+          <h3>Prachin Global Hospitals</h3>
+        </div>
+
+        <div class="project-content">
+
+          <p>
+            Healthcare SEO activities involving search visibility,
+            backlink building, keyword targeting and indexing
+            monitoring for hospital-related pages.
+          </p>
+
+          <div class="project-tags">
+            <span>Healthcare SEO</span>
+            <span>Off-Page SEO</span>
+            <span>Keyword Research</span>
+            <span>Indexing</span>
+          </div>
+
+          <a href="https://www.prachinglobalhospitals.com/"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="project-link">
+            Visit Website ↗
+          </a>
+
+        </div>
+      </article>
+
+      <!-- PROJECT 2 -->
+      <article class="project-card">
+
+        <div class="project-visual">
+          <div class="project-number">PROJECT 02 / EDUCATION</div>
+          <div class="project-symbol">⌘</div>
+          <h3>Global Six Sigma Consultants</h3>
+        </div>
+
+        <div class="project-content">
+
+          <p>
+            SEO work focused on education-related search queries,
+            content planning, keyword optimization and off-page activities.
+          </p>
+
+          <div class="project-tags">
+            <span>Education SEO</span>
+            <span>Keyword Research</span>
+            <span>Content SEO</span>
+            <span>Link Building</span>
+          </div>
+
+          <a href="https://www.sixsigmaedu.com/"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="project-link">
+            Visit Website ↗
+          </a>
+
+        </div>
+      </article>
+
+      <!-- PROJECT 3 -->
+      <article class="project-card">
+
+        <div class="project-visual">
+          <div class="project-number">PROJECT 03 / EDUCATION</div>
+          <div class="project-symbol">⌂</div>
+          <h3>Dr. Narayana Hotel Management</h3>
+        </div>
+
+        <div class="project-content">
+
+          <p>
+            Website performance optimization, technical checks,
+            keyword monitoring, content activities and backlink building.
+          </p>
+
+          <div class="project-tags">
+            <span>Technical SEO</span>
+            <span>PageSpeed</span>
+            <span>Keyword Tracking</span>
+            <span>Off-Page SEO</span>
+          </div>
+
+          <a href="https://www.drnchm.com/"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="project-link">
+            Visit Website ↗
+          </a>
+
+        </div>
+      </article>
+
+      <!-- PROJECT 4 -->
+      <article class="project-card">
+
+        <div class="project-visual">
+          <div class="project-number">PROJECT 04 / HEALTHCARE</div>
+          <div class="project-symbol">✚</div>
+          <h3>Anupama Hospitals</h3>
+        </div>
+
+        <div class="project-content">
+
+          <p>
+            Local SEO activities, location-based keyword targeting,
+            backlink submissions and website content optimization.
+          </p>
+
+          <div class="project-tags">
+            <span>Local SEO</span>
+            <span>Healthcare SEO</span>
+            <span>Keyword Research</span>
+            <span>Link Building</span>
+          </div>
+
+          <a href="https://www.anupamahospitals.com/"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="project-link">
+            Visit Website ↗
+          </a>
+
+        </div>
+      </article>
+
+    <!-- PROJECT 5 -->
+      <article class="project-card">
+
+        <div class="project-visual">
+          <div class="project-number">PROJECT 05 / HOME SERVICES</div>
+          <div class="project-symbol">⌁</div>
+          <h3>Make It Flow LLC</h3>
+        </div>
+
+        <div class="project-content">
+
+          <p>
+            SEO activities for a plumbing services website,
+            including backlink building, keyword research
+            and content-related optimization.
+          </p>
+
+          <div class="project-tags">
+            <span>Local SEO</span>
+            <span>Plumbing</span>
+            <span>Off-Page SEO</span>
+            <span>Content Planning</span>
+          </div>
+
+          <a href="https://makeitflowllc.com/"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="project-link">
+            Visit Website ↗
+          </a>
+
+        </div>
+      </article>
+
+      <!-- PROJECT 6 -->
+      <article class="project-card">
+
+        <div class="project-visual">
+          <div class="project-number">PROJECT 06 / HOTEL EDUCATION</div>
+          <div class="project-symbol">✧</div>
+          <h3>Hotel Management SEO</h3>
+        </div>
+
+        <div class="project-content">
+
+          <p>
+            Search optimization for hotel management education pages,
+            focusing on keyword targeting, content ideas and
+            backlink-building activities.
+          </p>
+
+          <div class="project-tags">
+            <span>Education SEO</span>
+            <span>Content Strategy</span>
+            <span>Search Visibility</span>
+            <span>Link Building</span>
+          </div>
+
+          <a href="https://www.drnchm.com/"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="project-link">
+            Visit Website ↗
+          </a>
+
+        </div>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- =====================================================
+     SEO WORKFLOW / CASE STUDY
+===================================================== -->
+
+<section id="approach">
+  <div class="container reveal">
+
+    <div class="section-heading">
+      <div class="section-label">05 / MY WORKFLOW</div>
+
+      <h2 class="section-title">
+        How I approach<br>
+        <span class="accent">SEO.</span>
+      </h2>
+
+      <p class="section-description">
+        A structured approach to understanding a website,
+        identifying opportunities and improving its search presence.
+      </p>
+
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="case-study">
+
+      <p style="color:var(--muted);font-size:13px;">
+        Every website has different goals and challenges.
+        My approach begins with understanding the website
+        and its audience before working on optimization.
+      </p>
+
+      <div class="case-study-grid">
+
+        <div class="case-step">
+          <div class="step-number">01</div>
+          <h3>Research & Audit</h3>
+          <p>
+            Understand the website, keywords, competitors,
+            search intent and optimization opportunities.
+          </p>
+        </div>
+
+        <div class="case-step">
+          <div class="step-number">02</div>
+          <h3>Optimize & Implement</h3>
+          <p>
+            Work on content, on-page SEO, technical checks,
+            internal linking and off-page activities.
+          </p>
+        </div>
+
+        <div class="case-step">
+          <div class="step-number">03</div>
+          <h3>Monitor & Improve</h3>
+          <p>
+            Track keyword positions, indexing, performance
+            and ongoing SEO progress.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- =====================================================
+     LEARNING & GROWTH
+===================================================== -->
+
+<section id="learning">
+  <div class="container reveal">
+
+    <div class="section-heading">
+      <div class="section-label">06 / CONTINUOUS LEARNING</div>
+
+      <h2 class="section-title">
+        Evolving with<br>
+        <span class="accent">search.</span>
+      </h2>
+
+      <p class="section-description">
+        I'm continuously expanding my knowledge beyond traditional SEO
+        and exploring the skills shaping the future of digital marketing.
+      </p>
+
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="learning-grid">
+
+      <div class="learning-card">
+        <h3>Exploring</h3>
+
+        <div class="learning-list">
+          <div><span>↗</span> Technical SEO</div>
+          <div><span>↗</span> Answer Engine Optimization</div>
+          <div><span>↗</span> Generative Engine Optimization</div>
+          <div><span>↗</span> AI Search & Discovery</div>
+        </div>
+      </div>
+
+      <div class="learning-card">
+        <h3>Expanding Skills</h3>
+
+        <div class="learning-list">
+          <div><span>↗</span> Meta Ads</div>
+          <div><span>↗</span> Google Analytics</div>
+          <div><span>↗</span> Data Analysis</div>
+          <div><span>↗</span> Website Development</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- =====================================================
+     CONTACT
+===================================================== -->
+
+<section class="contact-section" id="contact">
+  <div class="container reveal">
+
+    <div class="contact-box">
+
+      <div class="section-label">07 / LET'S CONNECT</div>
+
+      <h2 class="section-title">
+        Let's build something<br>
+        <span class="accent">meaningful.</span>
+      </h2>
+
+      <p class="contact-description">
+        I'm interested in SEO, digital marketing, learning opportunities,
+        collaboration and connecting with people in the industry.
+      </p>
+
+      <div class="contact-buttons">
+
+        <!-- REPLACE WITH YOUR REAL EMAIL -->
+        <a href="mailto:YOUR_EMAIL@example.com"
+           class="btn btn-primary">
+          Send Me an Email ↗
+        </a>
+
+        <!-- REPLACE WITH YOUR LINKEDIN URL -->
+        <a href="https://www.linkedin.com/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn btn-secondary">
+          LinkedIn ↗
+        </a>
+
+        <a href="https://github.com/praveenwebrocz-hub"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn btn-secondary">
+          GitHub ↗
+        </a>
+
+      </div>
+
+      <div class="contact-email">
+        Open to learning, collaboration and new opportunities.
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+  <div class="container footer-inner">
+
+    <p>
+      © <span id="currentYear"></span> Praveen. Built with curiosity.
+    </p>
+
+    <a href="#home">Back to top ↑</a>
+
+  </div>
+</footer>
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+/* -----------------------------------------------------
+   1. NAVIGATION
+----------------------------------------------------- */
+
+const navbar = document.getElementById("navbar");
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+window.addEventListener("scroll", () => {
+  navbar.classList.toggle("scrolled", window.scrollY > 30);
+});
+
+menuToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+
+  menuToggle.textContent =
+    navLinks.classList.contains("open") ? "✕" : "☰";
+});
+
+document.querySelectorAll("#navLinks a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuToggle.textContent = "☰";
+  });
+});
+
+
+/* -----------------------------------------------------
+   2. SCROLL REVEAL
+----------------------------------------------------- */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+const revealObserver = new IntersectionObserver(
+  entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  },
+  {
+    threshold: 0.12
+  }
+);
+
+revealElements.forEach(element => {
+  revealObserver.observe(element);
+});
+
+
+/* -----------------------------------------------------
+   3. COPYRIGHT YEAR
+----------------------------------------------------- */
+
+document.getElementById("currentYear").textContent =
+  new Date().getFullYear();
+
+
+/* -----------------------------------------------------
+   4. ANIMATED PARTICLE NETWORK
+----------------------------------------------------- */
+
+const canvas = document.getElementById("networkCanvas");
+const ctx = canvas.getContext("2d");
+
+let width;
+let height;
+let particles = [];
+let animationFrame;
+
+const particleCount =
+  window.innerWidth < 600 ? 45 : 85;
+
+function resizeCanvas() {
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
+
+  createParticles();
+}
+
+class Particle {
+  constructor() {
+    this.x = Math.random() * width;
+    this.y = Math.random() * height;
+
+    this.vx = (Math.random() - 0.5) * 0.35;
+    this.vy = (Math.random() - 0.5) * 0.35;
+
+    this.radius = Math.random() * 1.5 + 0.5;
+    this.alpha = Math.random() * 0.5 + 0.15;
+  }
+
+  move() {
+    this.x += this.vx;
+    this.y += this.vy;
+
+    if (this.x < 0 || this.x > width) {
+      this.vx *= -1;
+    }
+
+    if (this.y < 0 || this.y > height) {
+      this.vy *= -1;
+    }
+  }
+
+  draw() {
+    ctx.beginPath();
+
+    ctx.arc(
+      this.x,
+      this.y,
+      this.radius,
+      0,
+      Math.PI * 2
+    );
+
+    ctx.fillStyle =
+      `rgba(182, 119, 255, ${this.alpha})`;
+
+    ctx.shadowBlur = 8;
+    ctx.shadowColor = "rgba(150, 65, 230, 0.4)";
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+}
+
+function createParticles() {
+  particles = [];
+
+  for (let i = 0; i < particleCount; i++) {
+    particles.push(new Particle());
+  }
+}
+
+function drawConnections() {
+  const connectionDistance =
+    window.innerWidth < 600 ? 95 : 135;
+
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const p1 = particles[i];
+      const p2 = particles[j];
+
+      const dx = p1.x - p2.x;
+      const dy = p1.y - p2.y;
+
+      const distance = Math.sqrt(dx * dx + dy * dy);
+
+      if (distance < connectionDistance) {
+        const opacity =
+          (1 - distance / connectionDistance) * 0.14;
+
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+
+        ctx.strokeStyle =
+          `rgba(157, 88, 225, ${opacity})`;
+
+        ctx.lineWidth = 0.6;
+        ctx.stroke();
+      }
+    }
+  }
+}
+
+function animateParticles() {
+  ctx.clearRect(0, 0, width, height);
+
+  particles.forEach(particle => {
+    particle.move();
+    particle.draw();
+  });
+
+  drawConnections();
+
+  animationFrame =
+    requestAnimationFrame(animateParticles);
+}
+
+resizeCanvas();
+animateParticles();
+
+window.addEventListener("resize", resizeCanvas);
+
+
+/* -----------------------------------------------------
+   5. CUSTOM SPIDER CURSOR
+----------------------------------------------------- */
+
+const spider = document.getElementById("spiderCursor");
+const webTrail = document.getElementById("webTrail");
+
+const cursorEnabled =
+  window.matchMedia("(pointer: fine)").matches;
+
+if (cursorEnabled) {
+  document.body.classList.add("custom-cursor");
+
+  let mouseX = window.innerWidth / 2;
+  let mouseY = window.innerHeight / 2;
+
+  let spiderX = mouseX;
+  let spiderY = mouseY;
+
+  let previousX = mouseX;
+  let previousY = mouseY;
+
+  let trailCounter = 0;
+
+  window.addEventListener("mousemove", event => {
+    mouseX = event.clientX;
+    mouseY = event.clientY;
+
+    spider.classList.add("visible");
+
+    const dx = mouseX - previousX;
+    const dy = mouseY - previousY;
+
+    const angle =
+      Math.atan2(dy, dx) * (180 / Math.PI);
+
+    spider.style.setProperty("--angle", angle + "deg");
+
+    previousX = mouseX;
+    previousY = mouseY;
+
+    // Create occasional subtle silk trail
+    trailCounter++;
+
+    if (trailCounter % 5 === 0) {
+      createWebTrail(
+        spiderX,
+        spiderY,
+        mouseX,
+        mouseY
+      );
+    }
+  });
+
+  window.addEventListener("mouseleave", () => {
+    spider.classList.remove("visible");
+  });
+
+  window.addEventListener("mouseenter", () => {
+    spider.classList.add("visible");
+  });
+
+  // Smooth follow
+  function animateSpider() {
+    spiderX += (mouseX - spiderX) * 0.18;
+    spiderY += (mouseY - spiderY) * 0.18;
+
+    spider.style.transform =
+      `translate3d(${spiderX - 17}px, ${spiderY - 17}px, 0)`;
+
+    requestAnimationFrame(animateSpider);
+  }
+
+  animateSpider();
+
+  // Hover interactions
+  const interactiveElements =
+    document.querySelectorAll("a, button, .project-card, .skill-card");
+
+  interactiveElements.forEach(element => {
+    element.addEventListener("mouseenter", () => {
+      spider.classList.add("hovering");
+    });
+
+    element.addEventListener("mouseleave", () => {
+      spider.classList.remove("hovering");
+    });
+  });
+}
+
+function createWebTrail(x1, y1, x2, y2) {
+  const distance = Math.hypot(x2 - x1, y2 - y1);
+
+  if (distance < 18) return;
+
+  const line = document.createElement("div");
+  line.className = "trail-line";
+
+  line.style.left = x1 + "px";
+  line.style.top = y1 + "px";
+  line.style.width = distance + "px";
+
+  const angle =
+    Math.atan2(y2 - y1, x2 - x1);
+
+  line.style.transform =
+    `rotate(${angle}rad)`;
+
+  webTrail.appendChild(line);
+
+  setTimeout(() => {
+    line.remove();
+  }, 500);
+}
+
+
+/* -----------------------------------------------------
+   6. REDUCED MOTION SUPPORT
+----------------------------------------------------- */
+
+const prefersReducedMotion =
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (prefersReducedMotion) {
+  cancelAnimationFrame(animationFrame);
+}
+
+</script>
+
+</body>
+</html>
