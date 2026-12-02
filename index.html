@@ -1275,6 +1275,52 @@ section {
   gap: 12px;
 }
 
+/* CONTACT BUTTON - SLIDING PURPLE HOVER */
+
+.contact-buttons .btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.contact-buttons .btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    110deg,
+    #8d24c8,
+    #a855f7,
+    #c99aff
+  );
+  transform: translateY(101%);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-buttons .btn:hover::before,
+.contact-buttons .btn:focus-visible::before {
+  transform: translateY(0);
+}
+
+.contact-buttons .btn:hover,
+.contact-buttons .btn:focus-visible {
+  color: #ffffff;
+  border-color: #c99aff;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(143, 45, 220, 0.3);
+}
+
+.contact-buttons .btn:focus-visible {
+  outline: 2px solid #c99aff;
+  outline-offset: 4px;
+}
+
 .contact-email {
   margin-top: 24px;
   font-size: 12px;
