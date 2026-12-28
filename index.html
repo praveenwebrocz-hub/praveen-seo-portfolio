@@ -1378,6 +1378,87 @@ section {
 .delay-3 { transition-delay: 0.3s; }
 
 /* =====================================================
+   HERO KEYWORD ROTATION + SKILL REVEAL DETAILS
+===================================================== */
+
+.hero-keyword-line {
+  color: #b9a7ce;
+  font-size: 12px;
+  letter-spacing: 1.2px;
+  margin: -12px 0 18px;
+}
+
+.hero-keyword-line .keyword-swap {
+  display: inline-block;
+  min-width: 175px;
+  color: #d2a7ff;
+  font-weight: 600;
+  text-shadow: 0 0 16px rgba(183, 105, 255, 0.25);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.hero-keyword-line .keyword-swap.is-changing {
+  opacity: 0;
+  transform: translateY(7px);
+}
+
+.skill-card {
+  isolation: isolate;
+}
+
+.skill-card::after {
+  content: "";
+  position: absolute;
+  left: 27px;
+  right: 27px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #7626b8, #bd83ff, #d77bff);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0.85;
+}
+
+.skill-card.is-visible::after {
+  transform: scaleX(1);
+}
+
+.skill-tags span {
+  opacity: 0;
+  transform: translateY(7px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.skill-card.is-visible .skill-tags span {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.skill-card.is-visible .skill-tags span:nth-child(1) { transition-delay: 0.08s; }
+.skill-card.is-visible .skill-tags span:nth-child(2) { transition-delay: 0.15s; }
+.skill-card.is-visible .skill-tags span:nth-child(3) { transition-delay: 0.22s; }
+.skill-card.is-visible .skill-tags span:nth-child(4) { transition-delay: 0.29s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-keyword-line .keyword-swap,
+  .skill-card::after,
+  .skill-tags span {
+    transition: none !important;
+  }
+
+  .skill-tags span {
+    opacity: 1;
+    transform: none;
+  }
+
+  .skill-card::after {
+    transform: scaleX(1);
+  }
+}
+
+/* =====================================================
    17. RESPONSIVE
 ===================================================== */
 
@@ -1553,6 +1634,64 @@ section {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* CENTRE SKILLS MARQUEE */
+.skills-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 25px 0;
+  margin: -18px 0 28px;
+  border-top: 1px solid rgba(190, 135, 255, 0.12);
+  border-bottom: 1px solid rgba(190, 135, 255, 0.12);
+  background: linear-gradient(90deg, rgba(14, 8, 25, 0.18), rgba(112, 38, 168, 0.09), rgba(14, 8, 25, 0.18));
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.skills-marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: skills-marquee-scroll 34s linear infinite;
+}
+.skills-marquee:hover .skills-marquee-track {
+  animation-play-state: paused;
+}
+.skills-marquee-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 34px;
+  padding-right: 34px;
+  white-space: nowrap;
+}
+.skills-marquee-item {
+  color: rgba(231, 215, 250, 0.86);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+}
+.skills-marquee-item::before {
+  content: "✳";
+  color: #bd83ff;
+  font-size: 13px;
+  margin-right: 12px;
+  text-shadow: 0 0 12px rgba(189, 131, 255, 0.65);
+}
+@keyframes skills-marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (max-width: 600px) {
+  .skills-marquee { padding: 20px 0; margin: -8px 0 22px; }
+  .skills-marquee-group { gap: 22px; padding-right: 22px; }
+  .skills-marquee-item { font-size: 9px; letter-spacing: 1.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skills-marquee-track { animation: none; }
+}
+
 </style>
 </head>
 
@@ -1661,6 +1800,11 @@ section {
         <span class="highlight">Visible in Search.</span>
       </h1>
 
+      <p class="hero-keyword-line">
+        Focused on <span class="keyword-swap" id="rotatingKeyword" aria-live="polite">Keyword Research</span>
+      </p>
+
+
       
 <p class="hero-description">
  I’m Praveen, an SEO Executive passionate about search, strategy, and organic growth.
@@ -1768,6 +1912,33 @@ Always learning. Always optimizing. Always looking beyond rankings.
     </div>
   </div>
 </section>
+
+
+<!-- CENTRE SKILLS MARQUEE -->
+<div class="skills-marquee" aria-label="SEO skills">
+  <div class="skills-marquee-track">
+    <div class="skills-marquee-group">
+      <span class="skills-marquee-item">Keyword Research</span>
+      <span class="skills-marquee-item">On-Page SEO</span>
+      <span class="skills-marquee-item">Link Building</span>
+      <span class="skills-marquee-item">Content Optimization</span>
+      <span class="skills-marquee-item">SEO Audits</span>
+      <span class="skills-marquee-item">Technical SEO</span>
+      <span class="skills-marquee-item">Local SEO</span>
+      <span class="skills-marquee-item">AEO &amp; GEO</span>
+    </div>
+    <div class="skills-marquee-group" aria-hidden="true">
+      <span class="skills-marquee-item">Keyword Research</span>
+      <span class="skills-marquee-item">On-Page SEO</span>
+      <span class="skills-marquee-item">Link Building</span>
+      <span class="skills-marquee-item">Content Optimization</span>
+      <span class="skills-marquee-item">SEO Audits</span>
+      <span class="skills-marquee-item">Technical SEO</span>
+      <span class="skills-marquee-item">Local SEO</span>
+      <span class="skills-marquee-item">AEO &amp; GEO</span>
+    </div>
+  </div>
+</div>
 
 <!-- =====================================================
      ABOUT
@@ -2828,6 +2999,54 @@ const prefersReducedMotion =
 
 if (prefersReducedMotion) {
   cancelAnimationFrame(animationFrame);
+}
+
+/* -----------------------------------------------------
+   7. ROTATING SEO KEYWORDS
+----------------------------------------------------- */
+
+const rotatingKeyword = document.getElementById("rotatingKeyword");
+const heroKeywords = [
+  "Keyword Research",
+  "On-Page SEO",
+  "Link Building",
+  "Content Optimization",
+  "SEO Audits"
+];
+
+if (rotatingKeyword && !prefersReducedMotion) {
+  let keywordIndex = 0;
+
+  window.setInterval(() => {
+    rotatingKeyword.classList.add("is-changing");
+
+    window.setTimeout(() => {
+      keywordIndex = (keywordIndex + 1) % heroKeywords.length;
+      rotatingKeyword.textContent = heroKeywords[keywordIndex];
+      rotatingKeyword.classList.remove("is-changing");
+    }, 250);
+  }, 2200);
+}
+
+/* -----------------------------------------------------
+   8. SKILL TAG REVEAL
+----------------------------------------------------- */
+
+const skillCards = document.querySelectorAll(".skill-card");
+
+if ("IntersectionObserver" in window) {
+  const skillObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  skillCards.forEach(card => skillObserver.observe(card));
+} else {
+  skillCards.forEach(card => card.classList.add("is-visible"));
 }
 
 </script>
