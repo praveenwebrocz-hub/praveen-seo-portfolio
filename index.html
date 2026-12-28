@@ -2767,9 +2767,8 @@ document.getElementById("currentYear").textContent =
 
 
 /* -----------------------------------------------------
-   4. ENHANCED ANIMATED PARTICLE NETWORK
-   Purple + Electric Blue
-   Mouse Interactive + Full Page Scroll
+   4. NEURAL WEB: GLOWING DOTS + TRAVELLING SPARKS
+   Purple / Electric Blue | Mouse Interactive | Full Page
 ----------------------------------------------------- */
 
 const canvas = document.getElementById("networkCanvas");
@@ -2779,27 +2778,24 @@ let width;
 let height;
 let particles = [];
 let animationFrame;
+let lastFrame = 0;
 
 const mouse = { x: -1000, y: -1000 };
-
 const isMobile = window.innerWidth < 600;
 
 const particleColors = [
-  [182, 119, 255],
-  [139, 92, 246],
-  [96, 165, 250],
-  [192, 132, 252]
+  [190, 125, 255],
+  [145, 105, 255],
+  [75, 175, 255],
+  [220, 155, 255]
 ];
 
-const connectionDistance = isMobile ? 100 : 145;
-const mouseRadius = 180;
-const maxParticles = isMobile ? 260 : 420;
-
-let lastFrame = 0;
+const connectionDistance = isMobile ? 115 : 165;
+const mouseRadius = 190;
+const maxParticles = isMobile ? 220 : 360;
 
 function resizeCanvas() {
   width = window.innerWidth;
-
   height = Math.max(
     document.documentElement.scrollHeight,
     document.body.scrollHeight,
@@ -2807,158 +2803,128 @@ function resizeCanvas() {
   );
 
   const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-
   canvas.width = width * dpr;
   canvas.height = height * dpr;
-
   canvas.style.width = width + "px";
   canvas.style.height = height + "px";
-
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
   createParticles();
 }
-
-/* PARTICLE CLASS */
 
 class Particle {
   constructor() {
     this.x = Math.random() * width;
     this.y = Math.random() * height;
-
-    this.vx = (Math.random() - 0.5) * 0.35;
-    this.vy = (Math.random() - 0.5) * 0.35;
-
-    this.radius = Math.random() * 1.5 + 0.8;
-
-    this.alpha = Math.random() * 0.3 + 0.45;
-
-    this.color = particleColors[
-      Math.floor(Math.random() * particleColors.length)
-    ];
-
-    this.glow = Math.random() > 0.5;
+    this.vx = (Math.random() - 0.5) * 0.42;
+    this.vy = (Math.random() - 0.5) * 0.42;
+    this.radius = Math.random() * 1.45 + 1.15;
+    this.alpha = Math.random() * 0.25 + 0.68;
+    this.color = particleColors[Math.floor(Math.random() * particleColors.length)];
+    this.phase = Math.random() * Math.PI * 2;
   }
 
-  move() {
+  move(time) {
     this.x += this.vx;
     this.y += this.vy;
 
-    // Keep particles inside the full document
-    if (this.x < 0 || this.x > width) {
-      this.vx *= -1;
-    }
+    if (this.x < 0 || this.x > width) this.vx *= -1;
+    if (this.y < 0 || this.y > height) this.vy *= -1;
 
-    if (this.y < 0 || this.y > height) {
-      this.vy *= -1;
-    }
-
-    // Mouse interaction
     const dx = this.x - mouse.x;
     const dy = this.y - mouse.y;
-
-    const distance = Math.sqrt(dx * dx + dy * dy);
+    const distance = Math.hypot(dx, dy);
 
     if (distance < mouseRadius && distance > 0) {
-      const force =
-        (1 - distance / mouseRadius) * 0.018;
-
+      const force = (1 - distance / mouseRadius) * 0.025;
       this.vx += (dx / distance) * force;
       this.vy += (dy / distance) * force;
     }
 
-    // Keep movement gentle
-    this.vx *= 0.995;
-    this.vy *= 0.995;
-
-    this.vx = Math.max(-0.45, Math.min(0.45, this.vx));
-    this.vy = Math.max(-0.45, Math.min(0.45, this.vy));
+    this.vx *= 0.997;
+    this.vy *= 0.997;
+    this.vx = Math.max(-0.58, Math.min(0.58, this.vx));
+    this.vy = Math.max(-0.58, Math.min(0.58, this.vy));
+    this.pulse = 0.72 + Math.sin(time * 0.002 + this.phase) * 0.28;
   }
 
   draw() {
     const [r, g, b] = this.color;
+    const glow = this.pulse || 1;
 
+    ctx.save();
     ctx.beginPath();
-
-    ctx.arc(
-      this.x,
-      this.y,
-      this.radius,
-      0,
-      Math.PI * 2
-    );
-
+    ctx.arc(this.x, this.y, this.radius * (0.9 + glow * 0.18), 0, Math.PI * 2);
     ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${this.alpha})`;
-
-    if (this.glow) {
-      ctx.shadowBlur = 10;
-      ctx.shadowColor = `rgba(${r}, ${g}, ${b}, 0.65)`;
-    }
-
+    ctx.shadowBlur = 13 * glow;
+    ctx.shadowColor = `rgba(${r}, ${g}, ${b}, 0.95)`;
     ctx.fill();
 
-    ctx.shadowBlur = 0;
+    // Tiny bright core makes each node read as a glowing point.
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, 0.8, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(255,255,255,0.95)";
+    ctx.shadowBlur = 7;
+    ctx.shadowColor = "rgba(190,155,255,0.95)";
+    ctx.fill();
+    ctx.restore();
   }
 }
-
-/* CREATE PARTICLES */
 
 function createParticles() {
   particles = [];
-
   const area = width * height;
-
-  const count = Math.min(
-    maxParticles,
-    Math.max(100, Math.floor(area / 12500))
-  );
-
-  for (let i = 0; i < count; i++) {
-    particles.push(new Particle());
-  }
+  const count = Math.min(maxParticles, Math.max(110, Math.floor(area / 14500)));
+  for (let i = 0; i < count; i++) particles.push(new Particle());
 }
 
-/* CONNECT PARTICLES */
-
-function drawConnections() {
+function drawConnections(time) {
   for (let i = 0; i < particles.length; i++) {
     for (let j = i + 1; j < particles.length; j++) {
-
       const p1 = particles[i];
       const p2 = particles[j];
+      const dx = p2.x - p1.x;
+      const dy = p2.y - p1.y;
+      const distance = Math.hypot(dx, dy);
 
-      const dx = p1.x - p2.x;
-      const dy = p1.y - p2.y;
+      if (distance >= connectionDistance) continue;
 
-      const distance = Math.sqrt(dx * dx + dy * dy);
+      const strength = 1 - distance / connectionDistance;
+      const blueLine = (i + j) % 3 === 0;
+      const lineColor = blueLine ? "96,175,255" : "174,118,255";
 
-      if (distance < connectionDistance) {
+      // Fine luminous connection between nearby dots.
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.strokeStyle = `rgba(${lineColor}, ${0.12 + strength * 0.27})`;
+      ctx.lineWidth = 0.65 + strength * 0.35;
+      ctx.stroke();
 
-        const opacity =
-          (1 - distance / connectionDistance) * 0.24;
+      // A bright pulse travels along selected connections like an electric spark.
+      if ((i * 7 + j * 13) % 8 === 0) {
+        const seed = ((i * 37 + j * 19) % 100) / 100;
+        const progress = (time * 0.00042 + seed) % 1;
+        const sparkX = p1.x + dx * progress;
+        const sparkY = p1.y + dy * progress;
+        const sparkSize = 1.5 + strength * 1.25;
 
-        const blueLine = (i + j) % 4 === 0;
-
+        ctx.save();
         ctx.beginPath();
-        ctx.moveTo(p1.x, p1.y);
-        ctx.lineTo(p2.x, p2.y);
-
-        ctx.strokeStyle = blueLine
-          ? `rgba(96, 165, 250, ${opacity})`
-          : `rgba(157, 110, 255, ${opacity})`;
-
-        ctx.lineWidth = 0.7;
-        ctx.stroke();
+        ctx.arc(sparkX, sparkY, sparkSize, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255,255,255,0.98)";
+        ctx.shadowBlur = 17;
+        ctx.shadowColor = blueLine
+          ? "rgba(95,190,255,1)"
+          : "rgba(205,145,255,1)";
+        ctx.fill();
+        ctx.restore();
       }
     }
   }
 }
 
-/* MOUSE TRACKING */
-
 window.addEventListener("pointermove", (event) => {
   if (event.pointerType === "touch") return;
-
   mouse.x = event.clientX + window.scrollX;
   mouse.y = event.clientY + window.scrollY;
 });
@@ -2968,30 +2934,21 @@ window.addEventListener("pointerleave", () => {
   mouse.y = -1000;
 });
 
-/* ANIMATION LOOP */
-
 function animateParticles(time) {
   animationFrame = requestAnimationFrame(animateParticles);
-
   if (time - lastFrame < 1000 / 30) return;
-
   lastFrame = time;
 
   ctx.clearRect(0, 0, width, height);
-
-  particles.forEach(particle => {
-    particle.move();
+  particles.forEach((particle) => {
+    particle.move(time);
     particle.draw();
   });
-
-  drawConnections();
+  drawConnections(time);
 }
-
-/* INITIALIZE */
 
 resizeCanvas();
 animateParticles(performance.now());
-
 window.addEventListener("resize", resizeCanvas);
 
 if ("ResizeObserver" in window) {
