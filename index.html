@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Praveen P. | SEO Executive & Digital Marketing Portfolio</title>
+<title>Praveen P. | Digital Marketing Executive & SEO Portfolio</title>
 
 <meta name="description" content="Explore Praveen P.'s SEO portfolio, featuring hands-on experience in SEO, keyword research, link building, website audits, content optimization and digital marketing.">
 
@@ -144,14 +144,11 @@ body {
   z-index: -1;
   opacity: 0.85;
 }
-}
-
 
 /* =====================================================
    3. CUSTOM SPIDER CURSOR
 ===================================================== */
 
-@media (pointer: fine) {
 @media (pointer: fine) {
   body.custom-cursor,
   body.custom-cursor * {
@@ -1373,14 +1370,24 @@ section {
 ===================================================== */
 
 .reveal {
-  opacity: 0;
-  transform: translateY(25px);
+  opacity: 1;
+  transform: none;
   transition:
     opacity 0.8s ease,
     transform 0.8s ease;
 }
 
 .reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+body.reveal-motion-ready .reveal {
+  opacity: 0;
+  transform: translateY(25px);
+}
+
+body.reveal-motion-ready .reveal.visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -1704,7 +1711,7 @@ section {
   .skills-marquee-track { animation: none; }
 }
 
-</>
+</style>
 </head>
 
 <body>
@@ -1819,7 +1826,7 @@ section {
 
       
 <p class="hero-description">
- I’m Praveen, an SEO Executive passionate about search, strategy, and organic growth.
+ I’m Praveen, a Digital Marketing Executive focused on SEO, search strategy, and organic growth.
 
 I work across keyword research, on-page SEO, link building, and content optimization to improve website visibility and search performance.
 
@@ -2731,23 +2738,24 @@ document.querySelectorAll("#navLinks a").forEach(link => {
 
 const revealElements = document.querySelectorAll(".reveal");
 
-const revealObserver = new IntersectionObserver(
-  entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  },
-  {
-    threshold: 0.12
-  }
-);
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
 
-revealElements.forEach(element => {
-  revealObserver.observe(element);
-});
+  document.body.classList.add("reveal-motion-ready");
+  revealElements.forEach(element => revealObserver.observe(element));
+} else {
+  revealElements.forEach(element => element.classList.add("visible"));
+}
 
 
 /* -----------------------------------------------------
@@ -2803,8 +2811,8 @@ function resizeCanvas() {
   canvas.width = width * dpr;
   canvas.height = height * dpr;
 
-  canvas..width = width + "px";
-  canvas..height = height + "px";
+  canvas.style.width = width + "px";
+  canvas.style.height = height + "px";
 
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
