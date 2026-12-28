@@ -2748,6 +2748,7 @@ document.getElementById("currentYear").textContent =
 
 /* -----------------------------------------------------
    4. ANIMATED PARTICLE NETWORK
+   Floating Purple + Blue | Balanced Glow
 ----------------------------------------------------- */
 
 const canvas = document.getElementById("networkCanvas");
@@ -2759,7 +2760,14 @@ let particles = [];
 let animationFrame;
 
 const particleCount =
-  window.innerWidth < 600 ? 45 : 85;
+  window.innerWidth < 600 ? 50 : 100;
+
+const particleColors = [
+  "rgba(167, 139, 250, 0.85)", // Violet
+  "rgba(139, 92, 246, 0.85)",  // Purple
+  "rgba(96, 165, 250, 0.80)",  // Blue
+  "rgba(192, 132, 252, 0.85)"  // Lavender
+];
 
 function resizeCanvas() {
   width = canvas.width = window.innerWidth;
@@ -2773,11 +2781,18 @@ class Particle {
     this.x = Math.random() * width;
     this.y = Math.random() * height;
 
-    this.vx = (Math.random() - 0.5) * 0.35;
-    this.vy = (Math.random() - 0.5) * 0.35;
+    this.vx = (Math.random() - 0.5) * 0.45;
+    this.vy = (Math.random() - 0.5) * 0.45;
 
-    this.radius = Math.random() * 1.5 + 0.5;
-    this.alpha = Math.random() * 0.5 + 0.15;
+    this.radius = Math.random() * 1.7 + 0.7;
+    this.alpha = Math.random() * 0.35 + 0.35;
+
+    this.color =
+      particleColors[
+        Math.floor(Math.random() * particleColors.length)
+      ];
+
+    this.glow = Math.random() > 0.45;
   }
 
   move() {
@@ -2804,13 +2819,21 @@ class Particle {
       Math.PI * 2
     );
 
-    ctx.fillStyle =
-      `rgba(182, 119, 255, ${this.alpha})`;
+    ctx.fillStyle = this.color;
+    ctx.globalAlpha = this.alpha;
 
-    ctx.shadowBlur = 8;
-    ctx.shadowColor = "rgba(150, 65, 230, 0.4)";
+    if (this.glow) {
+      ctx.shadowBlur = 12;
+      ctx.shadowColor = "rgba(139, 92, 246, 0.65)";
+    } else {
+      ctx.shadowBlur = 3;
+      ctx.shadowColor = "rgba(96, 165, 250, 0.35)";
+    }
+
     ctx.fill();
+
     ctx.shadowBlur = 0;
+    ctx.globalAlpha = 1;
   }
 }
 
@@ -2824,7 +2847,7 @@ function createParticles() {
 
 function drawConnections() {
   const connectionDistance =
-    window.innerWidth < 600 ? 95 : 135;
+    window.innerWidth < 600 ? 105 : 150;
 
   for (let i = 0; i < particles.length; i++) {
     for (let j = i + 1; j < particles.length; j++) {
@@ -2838,16 +2861,16 @@ function drawConnections() {
 
       if (distance < connectionDistance) {
         const opacity =
-          (1 - distance / connectionDistance) * 0.14;
+          (1 - distance / connectionDistance) * 0.22;
 
         ctx.beginPath();
         ctx.moveTo(p1.x, p1.y);
         ctx.lineTo(p2.x, p2.y);
 
         ctx.strokeStyle =
-          `rgba(157, 88, 225, ${opacity})`;
+          `rgba(139, 125, 255, ${opacity})`;
 
-        ctx.lineWidth = 0.6;
+        ctx.lineWidth = 0.75;
         ctx.stroke();
       }
     }
