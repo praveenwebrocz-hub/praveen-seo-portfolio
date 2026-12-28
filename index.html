@@ -152,10 +152,10 @@ body {
 ===================================================== */
 
 @media (pointer: fine) {
+@media (pointer: fine) {
   body.custom-cursor,
-  body.custom-cursor a,
-  body.custom-cursor button {
-    cursor: none;
+  body.custom-cursor * {
+    cursor: none !important;
   }
 }
 
@@ -336,7 +336,7 @@ body {
   display: flex;
   align-items: center;
   gap: 29px;
-  list-style: none;
+  list-: none;
 }
 
 .nav-links a {
@@ -567,7 +567,7 @@ body {
 .orbit-2 {
   width: 290px;
   height: 290px;
-  border-style: dashed;
+  border-: dashed;
   animation-direction: reverse;
   animation-duration: 45s;
 }
@@ -1704,7 +1704,7 @@ section {
   .skills-marquee-track { animation: none; }
 }
 
-</style>
+</>
 </head>
 
 <body>
@@ -2530,7 +2530,7 @@ Always learning. Always optimizing. Always looking beyond rankings.
 
     <div class="case-study">
 
-      <p style="color:var(--muted);font-size:13px;">
+      <p ="color:var(--muted);font-size:13px;">
   My SEO workflow focuses on understanding website
   requirements, identifying areas for improvement and
   carrying out relevant optimization activities.
@@ -2803,8 +2803,8 @@ function resizeCanvas() {
   canvas.width = width * dpr;
   canvas.height = height * dpr;
 
-  canvas.style.width = width + "px";
-  canvas.style.height = height + "px";
+  canvas..width = width + "px";
+  canvas..height = height + "px";
 
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
