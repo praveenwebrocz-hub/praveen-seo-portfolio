@@ -2747,8 +2747,10 @@ document.getElementById("currentYear").textContent =
 
 
 /* -----------------------------------------------------
-   4. ANIMATED PARTICLE NETWORK
-   Floating Purple + Blue | Balanced Glow
+   4. ANIMATED SPIDER WEB BACKGROUND
+   Style: Procedurally Growing Web
+   Movement: Mouse Interactive
+   Colours: Purple + Electric Blue
 ----------------------------------------------------- */
 
 const canvas = document.getElementById("networkCanvas");
@@ -2756,143 +2758,346 @@ const ctx = canvas.getContext("2d");
 
 let width;
 let height;
-let particles = [];
+let dpr;
 let animationFrame;
 
-const particleCount =
-  window.innerWidth < 600 ? 50 : 100;
+let mouse = {
+  x: -1000,
+  y: -1000
+};
 
-const particleColors = [
-  "rgba(167, 139, 250, 0.85)", // Violet
-  "rgba(139, 92, 246, 0.85)",  // Purple
-  "rgba(96, 165, 250, 0.80)",  // Blue
-  "rgba(192, 132, 252, 0.85)"  // Lavender
-];
+const reducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+const WEB_SPOKES = 20;
+const WEB_RINGS = 9;
+const GROW_DURATION = 6500;
+const MOUSE_RADIUS = 190;
+const MOUSE_STRENGTH = 22;
+
+const startTime = performance.now();
+
+let webs = [];
+
+function createWebs() {
+  const smallScreen = window.innerWidth < 600;
+  const radius = Math.min(width, height) * 0.64;
+
+  webs = [
+    {
+      x: width * 0.18,
+      y: height * 0.35,
+      radius: radius,
+      delay: 0,
+      rotation: 0.1
+    },
+    {
+      x: width * 0.82,
+      y: height * 0.43,
+      radius: radius,
+      delay: 1200,
+      rotation: 0.35
+    },
+    {
+      x: width * 0.50,
+      y: height * 0.92,
+      radius: radius * (smallScreen ? 0.85 : 0.95),
+      delay: 2200,
+      rotation: 0.2
+    }
+  ];
+}
 
 function resizeCanvas() {
-  width = canvas.width = window.innerWidth;
-  height = canvas.height = window.innerHeight;
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-  createParticles();
+  width = window.innerWidth;
+  height = window.innerHeight;
+
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+
+  canvas.style.width = width + "px";
+  canvas.style.height = height + "px";
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  createWebs();
 }
 
-class Particle {
-  constructor() {
-    this.x = Math.random() * width;
-    this.y = Math.random() * height;
+/* -----------------------------------------------------
+   MOUSE INTERACTION
+----------------------------------------------------- */
 
-    this.vx = (Math.random() - 0.5) * 0.45;
-    this.vy = (Math.random() - 0.5) * 0.45;
+window.addEventListener("pointermove", (event) => {
+  const rect = canvas.getBoundingClientRect();
 
-    this.radius = Math.random() * 1.7 + 0.7;
-    this.alpha = Math.random() * 0.35 + 0.35;
+  mouse.x = event.clientX - rect.left;
+  mouse.y = event.clientY - rect.top;
+});
 
-    this.color =
-      particleColors[
-        Math.floor(Math.random() * particleColors.length)
-      ];
+window.addEventListener("pointerleave", () => {
+  mouse.x = -1000;
+  mouse.y = -1000;
+});
 
-    this.glow = Math.random() > 0.45;
+/* -----------------------------------------------------
+   WEB POINT CALCULATION
+----------------------------------------------------- */
+
+function getWebPoint(web, ring, spoke, time) {
+
+  const angle =
+    (Math.PI * 2 * spoke / WEB_SPOKES) +
+    web.rotation +
+    (ring * 0.018);
+
+  const ringVariation =
+    1 + Math.sin(spoke * 2.4 + ring * 1.7) * 0.025;
+
+  const radius =
+    web.radius * (ring / WEB_RINGS) * ringVariation;
+
+  let x = web.x + Math.cos(angle) * radius;
+  let y = web.y + Math.sin(angle) * radius;
+
+  // Gentle organic web movement
+  if (!reducedMotion) {
+    const wave =
+      Math.sin(time * 0.001 + angle * 3 + ring) * 1.2;
+
+    x += Math.cos(angle) * wave;
+    y += Math.sin(angle) * wave;
   }
 
-  move() {
-    this.x += this.vx;
-    this.y += this.vy;
+  // Mouse-responsive web distortion
+  const dx = x - mouse.x;
+  const dy = y - mouse.y;
 
-    if (this.x < 0 || this.x > width) {
-      this.vx *= -1;
-    }
+  const distance = Math.sqrt(dx * dx + dy * dy);
 
-    if (this.y < 0 || this.y > height) {
-      this.vy *= -1;
-    }
+  if (distance < MOUSE_RADIUS && distance > 0) {
+
+    const influence =
+      Math.pow(1 - distance / MOUSE_RADIUS, 2);
+
+    const push = influence * MOUSE_STRENGTH;
+
+    x += (dx / distance) * push;
+    y += (dy / distance) * push;
   }
 
-  draw() {
-    ctx.beginPath();
+  return { x, y };
+}
 
-    ctx.arc(
-      this.x,
-      this.y,
-      this.radius,
-      0,
-      Math.PI * 2
+/* -----------------------------------------------------
+   DRAW RADIAL WEB STRANDS
+----------------------------------------------------- */
+
+function drawWebSpokes(web, progress, time) {
+
+  const visibleRing = progress * WEB_RINGS;
+
+  ctx.lineWidth = 0.85;
+  ctx.shadowBlur = 5;
+  ctx.shadowColor = "rgba(139, 92, 246, 0.55)";
+
+  for (let spoke = 0; spoke < WEB_SPOKES; spoke++) {
+
+    const angle =
+      (Math.PI * 2 * spoke / WEB_SPOKES) +
+      web.rotation;
+
+    const endPoint = getWebPoint(
+      web,
+      visibleRing,
+      spoke,
+      time
     );
 
-    ctx.fillStyle = this.color;
-    ctx.globalAlpha = this.alpha;
+    ctx.beginPath();
+    ctx.moveTo(web.x, web.y);
+    ctx.lineTo(endPoint.x, endPoint.y);
 
-    if (this.glow) {
-      ctx.shadowBlur = 12;
-      ctx.shadowColor = "rgba(139, 92, 246, 0.65)";
-    } else {
-      ctx.shadowBlur = 3;
-      ctx.shadowColor = "rgba(96, 165, 250, 0.35)";
+    ctx.strokeStyle =
+      spoke % 4 === 0
+        ? "rgba(80, 160, 255, 0.34)"
+        : "rgba(164, 105, 255, 0.34)";
+
+    ctx.stroke();
+  }
+
+  ctx.shadowBlur = 0;
+}
+
+/* -----------------------------------------------------
+   DRAW CURVED WEB RINGS
+----------------------------------------------------- */
+
+function drawWebRings(web, progress, time) {
+
+  const completedRings = Math.floor(
+    progress * WEB_RINGS
+  );
+
+  for (let ring = 1; ring <= completedRings; ring++) {
+
+    const opacity =
+      0.22 + (ring / WEB_RINGS) * 0.12;
+
+    ctx.beginPath();
+
+    for (let spoke = 0; spoke < WEB_SPOKES; spoke++) {
+
+      const current = getWebPoint(
+        web,
+        ring,
+        spoke,
+        time
+      );
+
+      const next = getWebPoint(
+        web,
+        ring,
+        (spoke + 1) % WEB_SPOKES,
+        time
+      );
+
+      const midX = (current.x + next.x) / 2;
+      const midY = (current.y + next.y) / 2;
+
+      const controlX =
+        midX * 0.92 + web.x * 0.08;
+
+      const controlY =
+        midY * 0.92 + web.y * 0.08;
+
+      if (spoke === 0) {
+        ctx.moveTo(current.x, current.y);
+      }
+
+      ctx.quadraticCurveTo(
+        controlX,
+        controlY,
+        next.x,
+        next.y
+      );
     }
 
-    ctx.fill();
+    ctx.closePath();
+
+    ctx.strokeStyle =
+      ring % 3 === 0
+        ? `rgba(90, 165, 255, ${opacity})`
+        : `rgba(168, 115, 255, ${opacity})`;
+
+    ctx.lineWidth = 0.8;
+
+    ctx.shadowBlur = 4;
+    ctx.shadowColor = "rgba(139, 92, 246, 0.4)";
+
+    ctx.stroke();
 
     ctx.shadowBlur = 0;
-    ctx.globalAlpha = 1;
   }
 }
 
-function createParticles() {
-  particles = [];
+/* -----------------------------------------------------
+   GLOWING WEB INTERSECTION POINTS
+----------------------------------------------------- */
 
-  for (let i = 0; i < particleCount; i++) {
-    particles.push(new Particle());
-  }
-}
+function drawWebNodes(web, progress, time) {
 
-function drawConnections() {
-  const connectionDistance =
-    window.innerWidth < 600 ? 105 : 150;
+  const completedRings = Math.floor(
+    progress * WEB_RINGS
+  );
 
-  for (let i = 0; i < particles.length; i++) {
-    for (let j = i + 1; j < particles.length; j++) {
-      const p1 = particles[i];
-      const p2 = particles[j];
+  for (let ring = 1; ring <= completedRings; ring++) {
 
-      const dx = p1.x - p2.x;
-      const dy = p1.y - p2.y;
+    for (let spoke = 0; spoke < WEB_SPOKES; spoke++) {
 
-      const distance = Math.sqrt(dx * dx + dy * dy);
+      const point = getWebPoint(
+        web,
+        ring,
+        spoke,
+        time
+      );
 
-      if (distance < connectionDistance) {
-        const opacity =
-          (1 - distance / connectionDistance) * 0.22;
+      const blueNode = spoke % 5 === 0;
 
-        ctx.beginPath();
-        ctx.moveTo(p1.x, p1.y);
-        ctx.lineTo(p2.x, p2.y);
+      ctx.beginPath();
 
-        ctx.strokeStyle =
-          `rgba(139, 125, 255, ${opacity})`;
+      ctx.arc(
+        point.x,
+        point.y,
+        blueNode ? 1.8 : 1.15,
+        0,
+        Math.PI * 2
+      );
 
-        ctx.lineWidth = 0.75;
-        ctx.stroke();
-      }
+      ctx.fillStyle = blueNode
+        ? "rgba(96, 165, 250, 0.9)"
+        : "rgba(192, 132, 252, 0.85)";
+
+      ctx.shadowBlur = blueNode ? 12 : 8;
+
+      ctx.shadowColor = blueNode
+        ? "rgba(59, 130, 246, 0.8)"
+        : "rgba(168, 85, 247, 0.7)";
+
+      ctx.fill();
+
+      ctx.shadowBlur = 0;
     }
   }
+
+  // Central web anchor
+  ctx.beginPath();
+  ctx.arc(web.x, web.y, 3, 0, Math.PI * 2);
+
+  ctx.fillStyle = "rgba(147, 197, 253, 0.95)";
+  ctx.shadowBlur = 15;
+  ctx.shadowColor = "rgba(59, 130, 246, 0.9)";
+  ctx.fill();
+
+  ctx.shadowBlur = 0;
 }
 
-function animateParticles() {
+/* -----------------------------------------------------
+   WEB ANIMATION
+----------------------------------------------------- */
+
+function animateParticles(time) {
+
   ctx.clearRect(0, 0, width, height);
 
-  particles.forEach(particle => {
-    particle.move();
-    particle.draw();
-  });
+  webs.forEach(web => {
 
-  drawConnections();
+    const elapsed = time - startTime - web.delay;
+
+    const progress = reducedMotion
+      ? 1
+      : Math.min(Math.max(elapsed / GROW_DURATION, 0), 1);
+
+    if (progress <= 0) return;
+
+    drawWebSpokes(web, progress, time);
+    drawWebRings(web, progress, time);
+    drawWebNodes(web, progress, time);
+  });
 
   animationFrame =
     requestAnimationFrame(animateParticles);
 }
 
+/* -----------------------------------------------------
+   INITIALIZE
+----------------------------------------------------- */
+
 resizeCanvas();
-animateParticles();
+
+animateParticles(performance.now());
 
 window.addEventListener("resize", resizeCanvas);
 
